@@ -2,7 +2,6 @@
 #include <Arduino.h>
 #include "keycodes.h"
 
-#define BUTTON_COUNT 13
 // TIMEOUT is the number of ms after your last press before the letter is locked in
 // this means that if you want to type two consecutive letters from the same key
 // you must wait for the timeout to elapse between presses
@@ -13,7 +12,12 @@
 // IMMEDIATE_FEEDBACK_TIMEOUT defines how long in ms that you have to hold the mode
 // button (#) to toggle immediate feedback mode
 #define IMMEDIATE_FEEDBACK_TIMEOUT 3000
+// IMMEDIATE_FEEDBACK_DEFAULT defines if the board will boot with immediate mode
+// enabled or not [true, false]
 #define IMMEDIATE_FEEDBACK_DEFAULT true
+
+
+#define BUTTON_COUNT 13
 
 #define BTN_1 4
 #define BTN_2 8

@@ -79,6 +79,10 @@ bolts.
 ### Flash the firmware
 1) Plug the keyboard into your computer
 2) Open the [Arduino Sketch](./nokia-keyboard.ino) in the Arduino IDE.
+3) Update any build settings you require
+  - `TIMEOUT`: time after last press before the key's character cycle is locked in
+  - `IMMEDIATE_FEEDBACK_TIMEOUT`: Amount of time to hold the mode select button to toggle immediate mode
+  - `IMMEDIATE_FEEDBACK_DEFAULT`: If the board boots with immediate mode enabled or not
 3) Select the correct board `Tools -> Board -> Arduino AVR Boards -> Arduino Leonardo`
 4) Select the device `Tools -> Port -> /dev/tty/ACM0` 
     - In windows I believe this will be something like `COM1`
