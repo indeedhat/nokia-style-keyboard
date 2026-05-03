@@ -18,7 +18,7 @@ characters are in press order
 | 9   | w x y z | |
 | 0   | " " | Its just the space bar|
 | *   | N/A | This is the backspace key |
-| #   | N/A | This key toggles between typing model (Lower Case, Upper Case, Numbers)<br />Press and hold to toggle [Immediate Feedback Mode](#Immediate Mode) |
+| #   | N/A | This key toggles between typing model (Lower Case, Upper Case, Numbers)<br />Press and hold to toggle [Immediate Feedback Mode](#immediate-mode) |
 | Enter  | N/A  | This is the enter key |
 
 ## Button layout
