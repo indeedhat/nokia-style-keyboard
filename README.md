@@ -35,3 +35,6 @@ replace it with a "b" in real time
 
 When disabled you will get no feedback until the key timeout is reached and
 the final character is actually typed
+
+## Build Guide
+Full build instructions along with example images can be found [here](./build-guide.md)
