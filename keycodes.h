@@ -1,3 +1,5 @@
+#import <Keyboard.h>
+
 const char keymap[] = {
     '.', ',', '?', '!', '\'', '\"', '(', ')', '@', '/', ':', '_', '-', '+',
     '&', '%', '*', '=', '<', '>', '$',
@@ -10,6 +12,14 @@ const char keymap[] = {
     'P','Q','R','S',
     'T','U','V',
     'W','X','Y','Z',
+};
+
+const char gameingKeymap[] = {
+    'q', 'w', 'e',
+    'a', 's', 'd',
+    'z', 'x', 'c',
+    KEY_ESC, KEY_LEFT_CTRL, 0x0,
+    /* */ ' ' /* */
 };
 
 const char numbermap[10] = {

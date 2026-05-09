@@ -36,5 +36,17 @@ replace it with a "b" in real time
 When disabled you will get no feedback until the key timeout is reached and
 the final character is actually typed
 
+## "Gaming" Mode
+in this mode it behaves like a normal keyboard (just one with very few keys).
+Pressing a key down triggers the keydown event, and letting go triggers the keyup event.
+Keymap:
+| | | |
+| --- | --- | --- |
+| Q | W | E |
+| A | S | D |
+| Z | X | C |
+| Ctrl | Shift | Mode Switch |
+|  | Space |  |
+
 ## Build Guide
 Full build instructions along with example images can be found [here](./build-guide.md)

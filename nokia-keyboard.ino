@@ -55,6 +55,7 @@ enum Mode {
   Lower,
   Upper,
   Number,
+  Gaming,
   MODE_COUNT
 };
 
@@ -96,6 +97,7 @@ void keyup(ButtonState *btn);
 void keydown(ButtonState *btn);
 void resetCurrentPress();
 void triggerKeypress(bool skipReset);
+void gamingKeypress(ButtonState *btn, bool down);
 
 
 void setup()
@@ -217,6 +219,16 @@ void resetCurrentPress()
   state.active = NULL;
 }
 
+void gamingKeypress(ButtonState *btn, bool down)  
+{
+  char code = gameingKeymap[btn->i];
+  if (down) {
+    Keyboard.press(code);
+  } else {
+    Keyboard.release(code);
+  }
+}
+
 
 void keydown(ButtonState *btn)
 {
@@ -224,10 +236,17 @@ void keydown(ButtonState *btn)
     return;
   }
 
+  if (state.mode == Gaming && btn->pin != BTN_HASH) {
+    gamingKeypress(btn, true);
+    btn->state = LOW;
+    return;
+  }
+
   if (state.active != btn) {
     if (state.immediateFeedback && state.active != NULL) {
       state.active->when = 0;
     }
+
     triggerKeypress(false);
     state.active = btn;
     btn->state = LOW;
@@ -243,6 +262,15 @@ void keydown(ButtonState *btn)
 
 void keyup(ButtonState *btn)
 {
+  if (state.mode == Gaming && btn->pin != BTN_HASH) {
+    if (btn->state == LOW) {
+      gamingKeypress(btn, false);
+    }
+
+    btn->state = HIGH;
+    return;
+  }
+
   if (state.active != btn) {
     return;
   }
